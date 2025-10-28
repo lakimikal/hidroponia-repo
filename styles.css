@@ -1,0 +1,122 @@
+:root{
+  --bg:#f6fbf7;
+  --card:#ffffff;
+  --accent:#1f7a5b;
+  --muted:#666;
+  --maxw:1000px;
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:#222;
+  line-height:1.5;
+}
+
+/* Centralização geral do conteúdo */
+.container{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:1rem;
+  text-align:center;
+}
+
+/* Cabeçalho */
+.site-header{
+  background:var(--card);
+  border-bottom:1px solid #e6efe9;
+}
+.site-header .container{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:1rem;
+}
+h1{
+  font-size:1.5rem;
+  color:var(--accent);
+  margin:0.5rem 0;
+}
+.nav{
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+.nav a{
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:600;
+  transition:color .2s;
+}
+.nav a:hover{color:var(--accent)}
+.menu-toggle{
+  display:none;
+  border:0;
+  background:none;
+  font-size:1.4rem;
+  cursor:pointer;
+}
+
+/* Hero (banner inicial) */
+.hero{
+  padding:3rem 1rem;
+  background:linear-gradient(90deg,rgba(31,122,91,0.06),transparent);
+}
+.hero h2{
+  margin-bottom:1rem;
+  font-size:1.8rem;
+  color:var(--accent);
+}
+.primary{
+  display:inline-block;
+  padding:.6rem 1rem;
+  background:var(--accent);
+  color:white;
+  border-radius:6px;
+  text-decoration:none;
+  margin-top:.8rem;
+}
+.primary:hover{opacity:0.9}
+
+/* Cartões e seções */
+.card{
+  background:var(--card);
+  padding:1.2rem;
+  margin:1.5rem auto;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(17,24,29,0.04);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1rem;
+  justify-items:center;
+}
+.grid .card{
+  width:100%;
+  max-width:300px;
+}
+h3,h4{
+  color:var(--accent);
+  margin-bottom:.5rem;
+}
+p,li{
+  color:#333;
+  margin-bottom:.5rem;
+  text-align:center;
+}
+ol{
+  text-align:left;
+  display:inline-block;
+  margin:0 auto;
+}
+
+/* Responsividade */
+@media(max-width:720px){
+  .nav{display:none}
+  .menu-toggle{display:block;margin-left:auto}
+  .site-header .container{justify-content:space-between}
+  .container{text-align:center}
+}
